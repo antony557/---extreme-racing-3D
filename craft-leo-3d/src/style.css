@@ -1,0 +1,62 @@
+/* Craft Leo 3D — estilo (UI voxel, touch, menus) */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0e1a; touch-action: none; overscroll-behavior: none; }
+#app { position: fixed; inset: 0; }
+#game-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 62%, rgba(0,0,0,0.32) 100%); }
+#fade { position: absolute; inset: 0; pointer-events: none; background: #000; opacity: 0; transition: opacity .5s; }
+#ui { position: absolute; inset: 0; font-family: 'Segoe UI', system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#crosshair { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; transform: translate(-50%,-50%); opacity: .85; }
+#crosshair:before, #crosshair:after { content: ''; position: absolute; background: #fff; mix-blend-mode: difference; }
+#crosshair:before { left: 8px; top: 0; width: 2px; height: 18px; }
+#crosshair:after { left: 0; top: 8px; width: 18px; height: 2px; }
+#coords { position: absolute; left: 10px; top: 8px; color: #fff; font: 12px/1.5 monospace; text-shadow: 1px 1px 2px #000; opacity: .9; }
+#fps { position: absolute; left: 10px; top: 46px; color: #9f9; font: 11px monospace; text-shadow: 1px 1px 2px #000; display: none; }
+#pause-btn { position: absolute; right: 10px; top: 8px; width: 44px; height: 44px; pointer-events: auto; background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.5); border-radius: 8px; color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+
+/* hotbar */
+#hotbar { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 4px; pointer-events: auto; }
+.hb-slot { width: 46px; height: 46px; background: rgba(20,20,28,.6); border: 2px solid rgba(255,255,255,.35); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.hb-slot.sel { border-color: #fff; background: rgba(255,255,255,.18); box-shadow: 0 0 8px rgba(255,255,255,.35); }
+.hb-slot canvas { width: 36px; height: 36px; image-rendering: pixelated; }
+
+/* ---------- touch ---------- */
+#touch-layer { position: absolute; inset: 0; pointer-events: auto; }
+#joy-zone { position: absolute; left: 0; bottom: 0; width: 45%; height: 62%; }
+#joy-base { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,.10); border: 2px solid rgba(255,255,255,.35); display: none; }
+#joy-knob { position: absolute; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.4); border: 2px solid rgba(255,255,255,.6); display: none; }
+#btn-jump { position: absolute; right: 26px; bottom: 96px; width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.45); color: #fff; font: bold 13px sans-serif; display: flex; align-items: center; justify-content: center; text-shadow: 1px 1px 2px #000; }
+#btn-fly { position: absolute; right: 118px; bottom: 60px; width: 56px; height: 56px; border-radius: 50%; background: rgba(120,180,255,.18); border: 2px solid rgba(255,255,255,.4); color: #fff; font: bold 12px sans-serif; display: flex; align-items: center; justify-content: center; text-shadow: 1px 1px 2px #000; }
+#btn-down { position: absolute; right: 26px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.10); border: 2px solid rgba(255,255,255,.35); color: #fff; font: bold 16px sans-serif; display: none; align-items: center; justify-content: center; }
+#break-ring { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid rgba(255,255,255,.9); border-top-color: transparent; opacity: 0; pointer-events: none; }
+#break-ring.active { opacity: 1; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- telas ---------- */
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(180deg, rgba(10,14,30,.92), rgba(16,24,48,.96)); z-index: 30; }
+.screen.hidden { display: none; }
+.title { font-size: clamp(30px, 7vw, 54px); font-weight: 800; color: #fff; letter-spacing: 2px; text-shadow: 0 3px 0 #2a6c2a, 0 6px 14px rgba(0,0,0,.6); }
+.subtitle { color: #b8c6e0; font-size: 14px; margin-top: -8px; }
+.btn { pointer-events: auto; min-width: 240px; padding: 13px 26px; font: bold 17px sans-serif; color: #fff; background: linear-gradient(180deg, #4f8f4f, #3a6e3a); border: 2px solid #1f4420; border-radius: 10px; cursor: pointer; text-align: center; box-shadow: 0 4px 0 #1c3a1c; }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #1c3a1c; }
+.btn.secondary { background: linear-gradient(180deg, #5a6a8f, #414f70); border-color: #2a3450; box-shadow: 0 4px 0 #262e44; }
+.btn.danger { background: linear-gradient(180deg, #a34f4f, #7c3a3a); border-color: #4e2222; box-shadow: 0 4px 0 #401d1d; }
+.help { color: #cdd8ee; font-size: 13px; line-height: 1.8; max-width: 460px; text-align: center; padding: 0 18px; }
+.help b { color: #fff; }
+
+/* settings */
+#settings-panel { display: flex; flex-direction: column; gap: 12px; width: min(420px, 86vw); color: #dfe7f5; font-size: 14px; }
+#settings-panel label { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#settings-panel input[type=range] { width: 180px; }
+#settings-panel select { background: #1c2540; color: #fff; border: 1px solid #445; border-radius: 6px; padding: 4px 8px; }
+.hint-toast { position: absolute; left: 50%; bottom: 76px; transform: translateX(-50%); background: rgba(0,0,0,.6); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.hint-toast.show { opacity: 1; }
+
+@media (orientation: portrait) {
+  #btn-jump { bottom: 120px; }
+  #hotbar { bottom: 8px; }
+  .hb-slot { width: 40px; height: 40px; }
+}
